@@ -1,0 +1,68 @@
+
+syntax = "proto3";
+
+package ticket_service.model;
+
+option go_package = "github.com/movie-reservation-system-ms/ticket_db_lib/;ticket_model";
+
+import "google/protobuf/timestamp.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Ticket Status
+|--------------------------------------------------------------------------
+*/
+enum TicketStatus {
+  TICKET_STATUS_UNSPECIFIED = 0;
+  TICKET_STATUS_PENDING = 1;
+  TICKET_STATUS_HELD = 2;
+  TICKET_STATUS_CONFIRMED = 3;
+  TICKET_STATUS_CANCELLED = 4;
+  TICKET_STATUS_EXPIRED = 5;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Ticket Entity
+|--------------------------------------------------------------------------
+*/
+message Ticket {
+
+  // Ticket identifier
+  string ticket_id = 1;
+
+  // Booking identifier
+  string booking_id = 2;
+
+  // User identifier
+  string user_id = 3;
+
+  // Movie identifier
+  string movie_id = 4;
+
+  // Theatre identifier
+  string theatre_id = 5;
+
+  // Show identifier
+  string show_id = 6;
+
+  // Screen identifier
+  string screen_id = 7;
+
+  // Seat identifiers
+  repeated string seat_ids = 8;
+
+  // Total ticket amount
+  double total_amount = 9;
+
+  // Current ticket status
+  TicketStatus status = 10;
+
+  // Ticket issue timestamp
+  google.protobuf.Timestamp issued_at = 11;
+
+  // Ticket update timestamp
+  google.protobuf.Timestamp updated_at = 12;
+}
+

@@ -1,0 +1,159 @@
+syntax = "proto3";
+
+package ticket_service.write;
+
+option go_package = "github.com/movie-reservation-system-ms/ticket_db_lib/;ticket_model";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Ticket Write Service
+|--------------------------------------------------------------------------
+|
+| Write APIs for ticket management system.
+|
+| Responsibilities:
+| - Book tickets
+| - Hold tickets
+| - Confirm tickets
+| - Cancel tickets
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| POST   /tickets
+| DELETE /tickets/{id}
+| POST   /tickets/{id}/confirm
+| POST   /tickets/{id}/hold
+|
+|--------------------------------------------------------------------------
+*/
+
+service TicketWriteService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Book Ticket
+  |--------------------------------------------------------------------------
+  |
+  | Creates new ticket booking.
+  |
+  | REST:
+  | POST /tickets
+  |
+  */
+  rpc BookTicket(BookTicketRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Hold Ticket
+  |--------------------------------------------------------------------------
+  |
+  | Temporarily holds ticket seats.
+  |
+  | REST:
+  | POST /tickets/{id}/hold
+  |
+  */
+  rpc HoldTicket(HoldTicketRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Confirm Ticket
+  |--------------------------------------------------------------------------
+  |
+  | Confirms held ticket.
+  |
+  | REST:
+  | POST /tickets/{id}/confirm
+  |
+  */
+  rpc ConfirmTicket(ConfirmTicketRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Cancel Ticket
+  |--------------------------------------------------------------------------
+  |
+  | Cancels ticket booking.
+  |
+  | REST:
+  | DELETE /tickets/{id}
+  |
+  */
+  rpc CancelTicket(CancelTicketRequest) returns (google.protobuf.Empty);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Book Ticket
+|--------------------------------------------------------------------------
+*/
+
+message BookTicketRequest {
+
+  // Booking identifier
+  string booking_id = 1;
+
+  // User identifier
+  string user_id = 2;
+
+  // Show identifier
+  string show_id = 3;
+
+  // Seat identifiers
+  repeated string seat_ids = 4;
+
+  // Total amount
+  double total_amount = 5;
+}
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Hold Ticket
+|--------------------------------------------------------------------------
+*/
+
+message HoldTicketRequest {
+
+  // Ticket identifier
+  string ticket_id = 1;
+
+  // Hold expiration timestamp
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Confirm Ticket
+|--------------------------------------------------------------------------
+*/
+
+message ConfirmTicketRequest {
+
+  // Ticket identifier
+  string ticket_id = 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Cancel Ticket
+|--------------------------------------------------------------------------
+*/
+
+message CancelTicketRequest {
+
+  // Ticket identifier
+  string ticket_id = 1;
+
+  // Cancellation reason
+  optional string reason = 2;
+}
+
